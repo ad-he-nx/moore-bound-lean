@@ -1,0 +1,28 @@
+Source attribution for the verification code
+
+Qiyuan (Alex) Gu
+Universal graphs with forbidden subgraphs and the decision problem of Cherlin and Shelah
+DOI 10.5281/zenodo.25230309
+https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/f12e980c1fd85628549db6f8c2ff60e0f7a36424/cfree-universality/paper/cfree-universal.pdf
+
+The CFree directory contains 20 unmodified source modules from
+https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment
+at commit f12e980c1fd85628549db6f8c2ff60e0f7a36424,
+under cfree-universality/lean/CFree. The original source license is
+included as LICENSE-CFree.txt (Apache License, Version 2.0).
+
+The following files also incorporate material from that revision under
+the same license. Their module headers describe the changes.
+
+UP0533/Machines.lean extracts the machine reduction lemmas and halting
+tree from CFree/Theorem2.lean into their own namespace.
+UP0533/Reduction.lean modifies the specialization of the tree program.
+UP0533/Completeness.lean adapts the proof on coded inputs to DiagramIndex.
+UP0533/Shapes.lean adapts weight estimates and the machine rule analysis
+from CFree/Theorem2/CliqueEncoding.lean to give a clique and a centre.
+UP0533/Quotients.lean uses the matrix-entry calculation from that file
+to prove preservation of the clique and the radius under quotients.
+
+The Lean toolchain and dependency manifest are those of the source project.
+The Lake configuration defines additional targets for the diagram proofs.
+The included license concerns the upstream code and the identified adaptations.

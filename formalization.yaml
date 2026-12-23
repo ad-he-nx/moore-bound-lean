@@ -1,0 +1,175 @@
+version: v0.4
+project:
+  name: On the Existence of Countable Universal Graphs
+  description: >-
+    Fix a finite family of finite forbidden subgraphs. A criterion in terms of finite
+    diagrams determines whether a countable graph avoiding these subgraphs contains
+    every countable graph in the class as an induced subgraph. If countably many hosts
+    suffice, the least number is the supremum of the finite packing sizes of pairwise
+    incompatible graphs. Otherwise continuum many hosts are necessary and sufficient.
+    The single-host problem is Π¹₁-complete even under simultaneous connectivity, radius
+    and clique restrictions.
+  authors:
+    - Adam Henriksson
+  responsible_maintainers:
+    - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+    - math.CO
+    - math.LO
+  msc2020:
+    - 05C63
+    - 03C15
+    - 03D80
+sources:
+  - title: On the Existence of Countable Universal Graphs
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.25368537
+    location: https://zenodo.org/records/25368537
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Revised preprint, 18 December 2026. The source archive is On-the-Existence-of-Countable-Universal-Graphs-Lean.zip.
+  - title: Finite diagrams and countable universal graphs
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.25132678
+    location: https://zenodo.org/records/25132678
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: Finite diagrams and Lean sources, 12 December 2026.
+  - title: st ws
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.25098781
+    location: https://zenodo.org/records/25098781
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: First preprint, 11 December 2026.
+  - title: Universal graphs with forbidden subgraphs and the decision problem of Cherlin
+      and Shelah
+    authors:
+      - Qiyuan (Alex) Gu
+    id: doi:10.5281/zenodo.25230309
+    location: https://doi.org/10.5281/zenodo.25230309
+    type: paper
+    relationship: background
+    note: 15 December 2026. Labelled criterion and computability reduction.
+  - title: Universal graphs with forbidden subgraphs and algebraic closure
+    authors:
+      - G. Cherlin
+      - S. Shelah
+      - N. Shi
+    type: paper
+    relationship: background
+    note: Adv. Appl. Math. 22 (1999), 454–491.
+related_formalizations:
+  - id: https://zenodo.org/records/25368537
+    relationship: adapts
+    note: >-
+      The source archive On-the-Existence-of-Countable-Universal-Graphs-Lean.zip uses
+      Lean 4.35.0-rc4. This development uses Lean 4.35.0. The proof combines the finite
+      diagrams, threshold arguments and computability reduction on Lean 4.35.0. The
+      archive uses 4.35.0-rc4. The comparison for Theorem 11A exhibits the primitive
+      recursive coding with both the encoding and decoding equations for the order and
+      flattened Boolean adjacency matrix. The witnesses come from the original CFree
+      instance.
+  - id: https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/tree/f12e980c1fd85628549db6f8c2ff60e0f7a36424/cfree-universality/lean
+    relationship: adapts
+    note: >-
+      Qiyuan (Alex) Gu, CFree. The 20 CFree modules and parts of five UP0533 files use
+      the Apache-2.0 development identified in the archived notice. The notice describes
+      the Zenodo release. This port adds module headers, changes visibility and updates
+      Lean syntax and interfaces.
+status:
+  scope: >-
+    Theorems 1, 5, 9 and 11A for finite forbidden graphs. The selector results and the
+    further constructions in Sections 4–6 lie outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6.3 Astra
+      framework: OpenAI
+      tool_setup: >-
+        AI assistance credited in the preprint. The archived Lean sources provide the
+        starting point for the proof library.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean and Mathlib port, standalone statements, comparison targets, local checks
+        and submission documentation.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Theorems 1, 5, 9 and 11A for finite forbidden graphs. The selector results and the
+    further constructions in Sections 4–6 lie outside this comparison. The proof combines
+    the finite diagrams, threshold arguments and computability reduction on Lean 4.35.0.
+    The archive uses 4.35.0-rc4. The comparison for Theorem 11A exhibits the primitive
+    recursive coding with both the encoding and decoding equations for the order and
+    flattened Boolean adjacency matrix. The witnesses come from the original CFree instance.
+review:
+  status: self-assessed
+  notes: >-
+    The standalone challenge compiles on Lean 4.35.0. The proof library and Solution
+    compile. The selected declarations depend only on propext, Classical.choice and
+    Quot.sound.
+alignment:
+  statements:
+    - source: Theorem 1, single-host criterion
+      lean: FiniteDiagrams.universal_iff
+      module: Solution
+      status: proved
+    - source: Theorem 5, optimal hosts indexed by maximal ideals
+      lean: FiniteDiagrams.theorem5
+      module: Solution
+      status: proved
+    - source: Theorem 5, continuum case
+      lean: FiniteDiagrams.continuum_case
+      module: Solution
+      status: proved
+    - source: Theorem 9, at most n hosts
+      lean: FiniteDiagrams.Thresholds.threshold
+      module: Solution
+      status: proved
+    - source: Theorem 9, exact finite size
+      lean: FiniteDiagrams.Thresholds.finite_exact
+      module: Solution
+      status: proved
+    - source: Theorem 9, countably infinite optimum
+      lean: FiniteDiagrams.Thresholds.infinite_exact
+      module: Solution
+      status: proved
+    - source: Theorem 1, Boolean adjacency matrices
+      lean: UP0533.criterion_iff
+      module: Solution
+      status: proved
+    - source: Theorem 11A, completeness and uniform reduction
+      lean: UP0533.Matrix.pi11_complete
+      module: Solution
+      status: proved
+    - source: Theorem 11A, restricted undecidability
+      lean: UP0533.Matrix.undecidable_restricted
+      module: Solution
+      status: proved

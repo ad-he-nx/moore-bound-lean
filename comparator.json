@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FiniteDiagrams.universal_iff",
+    "FiniteDiagrams.theorem5",
+    "FiniteDiagrams.continuum_case",
+    "FiniteDiagrams.Thresholds.threshold",
+    "FiniteDiagrams.Thresholds.finite_exact",
+    "FiniteDiagrams.Thresholds.infinite_exact",
+    "UP0533.criterion_iff",
+    "UP0533.Matrix.pi11_complete",
+    "UP0533.Matrix.undecidable_restricted"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
