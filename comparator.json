@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CookBorromean.theorem1Geometric",
+    "CookBorromean.Borromean.rigid_counterexample",
+    "CookBorromean.corollary3_prescribed_counterexample"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

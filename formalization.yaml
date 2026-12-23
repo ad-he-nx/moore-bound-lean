@@ -1,0 +1,117 @@
+version: v0.4
+project:
+  name: A counterexample to Cook’s conjecture under rigid motions
+  description: >-
+    There exists a tame unknot of positive three-dimensional Lebesgue measure for which
+    every finite family of pairwise disjoint isometric copies is link-homotopic to an
+    unlink. In particular, three such copies cannot form the Borromean rings. For any
+    two prescribed embedded circles there is a nonplanar tame unknot that precludes
+    a Borromean placement with those two companions. The allowed motions include reflections
+    and exclude rescaling.
+  authors:
+    - Adam Henriksson
+  responsible_maintainers:
+    - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+    - math.GT
+  msc2020:
+    - 57K10
+    - 57M30
+sources:
+  - title: A counterexample to Cook’s conjecture under rigid motions
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24175702
+    location: https://zenodo.org/records/24175702
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Revised preprint, 12 November 2026. The source archive is lean_cook-borromean-v2.zip.
+  - title: A counterexample to Cook’s conjecture under rigid motions
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24120296
+    location: https://zenodo.org/records/24120296
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: First preprint, 10 November 2026. The record is titled “mv v1 dv”.
+  - title: Borromean ring links
+    authors:
+      - Matthew Cook
+    location: https://www.paradise.caltech.edu/~cook/Workshop/Math/Borromean/Borrring.html
+    type: paper
+    relationship: background
+    note: Original question, 1998.
+related_formalizations:
+  - id: https://zenodo.org/records/24175702
+    relationship: adapts
+    note: >-
+      The source archive lean_cook-borromean-v2.zip uses Lean 4.24.0. This development
+      uses Lean 4.35.0. The changes include noncomputable continuous maps, Euclidean
+      coordinates, the extended metric diameter and the smoothness API.
+status:
+  scope: >-
+    Theorem 1 and the prescribed-pair conclusion of Corollary 3. Theorem 2 and the quantitative
+    radius-band estimate of Proposition 6 are outside the selected statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6.1 Sol
+        - GPT-6 Astra
+      framework: OpenAI
+      tool_setup: >-
+        AI assistance credited in the preprint. The archived Lean sources provide the
+        starting point for the proof library.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean and Mathlib port, standalone statements, comparison targets, local checks
+        and submission documentation.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Theorem 1 and the prescribed-pair conclusion of Corollary 3. Theorem 2 and the quantitative
+    radius-band estimate of Proposition 6 are outside the selected statements. The changes
+    include noncomputable continuous maps, Euclidean coordinates, the extended metric
+    diameter and the smoothness API.
+review:
+  status: self-assessed
+  notes: >-
+    The standalone challenge compiles on Lean 4.35.0. The proof library and Solution
+    compile. The selected declarations depend only on propext, Classical.choice and
+    Quot.sound.
+alignment:
+  namespace: CookBorromean
+  statements:
+    - source: Theorem 1, finite families of congruent copies
+      lean: CookBorromean.theorem1Geometric
+      module: Solution
+      status: proved
+    - source: Theorem 1, obstruction for the three-ellipse model
+      lean: CookBorromean.Borromean.rigid_counterexample
+      module: Solution
+      status: proved
+    - source: Corollary 3, two arbitrary prescribed companions
+      lean: CookBorromean.corollary3_prescribed_counterexample
+      module: Solution
+      status: proved
