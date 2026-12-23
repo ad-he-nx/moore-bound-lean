@@ -2,7 +2,7 @@
 
 Adam Henriksson
 
-[Preprint](paper.pdf) · [Statements](Challenge.lean) · [Proofs](Solution.lean) · [Formalization metadata](formalization.yaml)
+[Preprint](paper.pdf) · [Statements](fifo-feedback/Challenge.lean) · [Proofs](fifo-feedback/Solution.lean) · [Formalization metadata](fifo-feedback/formalization.yaml)
 
 Consider an initially empty FIFO queue with independent, identically distributed service times of positive finite mean. In continuous time, for service laws of finite differential entropy, full departure feedback leaves capacity unchanged exactly for shifted exponential laws. A singular component or differential entropy of minus infinity gives infinite capacity in both models. In slots, the equality cases are deterministic and shifted geometric service. These conclusions hold at every interior packet rate and after optimization.
 
@@ -16,31 +16,32 @@ The declarations are in the namespace `FifoFeedback`.
 
 | Declaration | Statement |
 | --- | --- |
-| [`slottedFixedRateClassification`](FifoFeedback/Classification.lean) | Theorem 1.1, slotted service at a fixed interior rate |
-| [`slottedOptimizedClassification`](FifoFeedback/Classification.lean) | Theorem 1.1, optimized slotted capacity |
-| [`continuousFixedRateClassification`](FifoFeedback/ContinuousClassification.lean) | Theorem 1.1, continuous service at a fixed interior rate |
-| [`continuousOptimizedClassification`](FifoFeedback/ContinuousClassification.lean) | Theorem 1.1, optimized continuous capacity |
+| [`slottedFixedRateClassification`](fifo-feedback/FifoFeedback/Classification.lean) | Theorem 1.1, slotted service at a fixed interior rate |
+| [`slottedOptimizedClassification`](fifo-feedback/FifoFeedback/Classification.lean) | Theorem 1.1, optimized slotted capacity |
+| [`continuousFixedRateClassification`](fifo-feedback/FifoFeedback/ContinuousClassification.lean) | Theorem 1.1, continuous service at a fixed interior rate |
+| [`continuousOptimizedClassification`](fifo-feedback/FifoFeedback/ContinuousClassification.lean) | Theorem 1.1, optimized continuous capacity |
 
 The comparison covers the four cases of Theorem 1.1. The weak-feedback variants and the separate appendix estimates are outside its scope.
 
 ## Reading the proof
 
-The [converse](FifoFeedback/Converse.lean) bounds the achievable rate. The [invariant schedule](FifoFeedback/InvariantSchedule.lean) and [continuous entropy argument](FifoFeedback/ContinuousEntropyRigidity.lean) enter the characterization of equality. The statements distinguish a fixed arrival rate from optimization over rates.
+The [converse](fifo-feedback/FifoFeedback/Converse.lean) bounds the achievable rate. The [invariant schedule](fifo-feedback/FifoFeedback/InvariantSchedule.lean) and [continuous entropy argument](fifo-feedback/FifoFeedback/ContinuousEntropyRigidity.lean) enter the characterization of equality. The statements distinguish a fixed arrival rate from optimization over rates.
 
 ## Verification
 
 The development uses Lean 4.35.0 and [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). With Elan, Git and Python 3.11 or later installed, run the following commands from the repository root.
 
 ```sh
+cd fifo-feedback
 python3 scripts/check.py
 lake exe cache get
 lake build Challenge Solution
 python3 scripts/audit.py
 ```
 
-[Challenge.lean](Challenge.lean) imports only Mathlib. Each `sorry` marks a statement for Comparator. [Solution.lean](Solution.lean) imports the proofs independently. The [axiom audit](scripts/audit.py) checks every selected declaration against `propext`, `Classical.choice` and `Quot.sound`.
+[Challenge.lean](fifo-feedback/Challenge.lean) imports only Mathlib. Each `sorry` marks a statement for Comparator. [Solution.lean](fifo-feedback/Solution.lean) imports the proofs independently. The [axiom audit](fifo-feedback/scripts/audit.py) checks every selected declaration against `propext`, `Classical.choice` and `Quot.sound`.
 
-On Linux with Bubblewrap available, run `bash scripts/verify-comparator.sh` for a local comparison. The [GitHub workflow](.github/workflows/preflight.yml) calls Palomar’s full preflight for the selected commit. [Comparator configuration](comparator.json) · [Sources and attribution](NOTICE.md)
+From the same directory on Linux with Bubblewrap available, run `bash scripts/verify-comparator.sh` for a local comparison. The [GitHub workflow](.github/workflows/preflight.yml) calls Palomar’s full preflight for the selected commit. [Comparator configuration](fifo-feedback/comparator.json) · [Sources and attribution](NOTICE.md)
 
 #### Preprint versions
 
