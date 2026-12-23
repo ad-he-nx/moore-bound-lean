@@ -1,0 +1,555 @@
+name = "halving_lines_lean"
+defaultTargets = ["Challenge", "Solution"]
+
+moreLeanArgs = ["-s", "131072"]
+
+[leanOptions]
+Elab.async = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "HalvingLinesCenterEntry"
+
+[[lean_lib]]
+name = "HalvingLinesColorRotation"
+
+[[lean_lib]]
+name = "HalvingLinesConfined"
+
+[[lean_lib]]
+name = "HalvingLinesCyclicRelease"
+
+[[lean_lib]]
+name = "HalvingLinesCyclicSweep"
+
+[[lean_lib]]
+name = "HalvingLinesDelay"
+
+[[lean_lib]]
+name = "HalvingLinesDiscoveries"
+
+[[lean_lib]]
+name = "HalvingLinesEdgeIdentity"
+
+[[lean_lib]]
+name = "HalvingLinesEnumeration"
+
+[[lean_lib]]
+name = "HalvingLinesExtremeSwaps"
+
+[[lean_lib]]
+name = "HalvingLinesFlankCycles"
+
+[[lean_lib]]
+name = "HalvingLinesFlankMotion"
+
+[[lean_lib]]
+name = "HalvingLinesFlanks"
+
+[[lean_lib]]
+name = "HalvingLinesGateWords"
+
+[[lean_lib]]
+name = "HalvingLinesGeometry"
+
+[[lean_lib]]
+name = "HalvingLinesHalvingCaps"
+
+[[lean_lib]]
+name = "HalvingLinesHandoffWindows"
+
+[[lean_lib]]
+name = "HalvingLinesHandoffs"
+
+[[lean_lib]]
+name = "HalvingLinesLiberation"
+
+[[lean_lib]]
+name = "HalvingLinesLocalHalvings"
+
+[[lean_lib]]
+name = "HalvingLinesLowEdges"
+
+[[lean_lib]]
+name = "HalvingLinesMain"
+
+[[lean_lib]]
+name = "HalvingLinesMiddleGates"
+
+[[lean_lib]]
+name = "HalvingLinesNormalization"
+
+[[lean_lib]]
+name = "HalvingLinesPrefixTransport"
+
+[[lean_lib]]
+name = "HalvingLinesProjectionRealization"
+
+[[lean_lib]]
+name = "HalvingLinesRankDeletion"
+
+[[lean_lib]]
+name = "HalvingLinesRankDigraph"
+
+[[lean_lib]]
+name = "HalvingLinesReleaseOrder"
+
+[[lean_lib]]
+name = "HalvingLinesRound0"
+
+[[lean_lib]]
+name = "HalvingLinesRound1"
+
+[[lean_lib]]
+name = "HalvingLinesRound2"
+
+[[lean_lib]]
+name = "HalvingLinesRound3"
+
+[[lean_lib]]
+name = "HalvingLinesRound3Final"
+
+[[lean_lib]]
+name = "HalvingLinesRound3Sweep"
+
+[[lean_lib]]
+name = "HalvingLinesRound4"
+
+[[lean_lib]]
+name = "HalvingLinesRound4Complete"
+
+[[lean_lib]]
+name = "HalvingLinesRound4Final"
+
+[[lean_lib]]
+name = "HalvingLinesRound4Profile"
+
+[[lean_lib]]
+name = "HalvingLinesRound4Ranks"
+
+[[lean_lib]]
+name = "HalvingLinesSeparatedBlocks"
+
+[[lean_lib]]
+name = "HalvingLinesStripAccounting"
+
+[[lean_lib]]
+name = "HalvingLinesStripArcTimes"
+
+[[lean_lib]]
+name = "HalvingLinesStripBoundary"
+
+[[lean_lib]]
+name = "HalvingLinesStripCertificate0"
+
+[[lean_lib]]
+name = "HalvingLinesStripCertificate1"
+
+[[lean_lib]]
+name = "HalvingLinesStripCertificate2"
+
+[[lean_lib]]
+name = "HalvingLinesStripCertificate3"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part0"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part1"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part10"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part11"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part12"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part13"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part14"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part15"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part16"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part17"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part18"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part19"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part2"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part20"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part21"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part22"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part23"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part24"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part25"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part26"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part27"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part28"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part29"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part3"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part30"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part31"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part32"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part4"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part5"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part6"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part7"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part8"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck0Part9"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part0"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part1"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part10"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part11"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part12"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part13"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part14"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part15"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part16"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part17"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part18"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part19"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part2"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part20"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part21"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part22"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part23"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part24"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part25"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part26"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part27"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part28"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part29"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part3"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part30"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part4"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part5"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part6"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part7"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part8"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck1Part9"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part0"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part1"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part10"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part11"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part12"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part13"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part14"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part15"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part16"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part17"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part18"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part19"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part2"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part20"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part21"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part22"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part3"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part4"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part5"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part6"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part7"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part8"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck2Part9"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part0"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part1"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part10"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part11"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part12"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part13"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part14"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part15"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part16"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part17"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part18"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part19"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part2"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part20"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part21"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part22"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part23"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part24"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part3"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part4"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part5"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part6"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part7"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part8"
+
+[[lean_lib]]
+name = "HalvingLinesStripCheck3Part9"
+
+[[lean_lib]]
+name = "HalvingLinesStripCounts"
+
+[[lean_lib]]
+name = "HalvingLinesStripData0"
+
+[[lean_lib]]
+name = "HalvingLinesStripData1"
+
+[[lean_lib]]
+name = "HalvingLinesStripData2"
+
+[[lean_lib]]
+name = "HalvingLinesStripData3"
+
+[[lean_lib]]
+name = "HalvingLinesStripEmbedding"
+
+[[lean_lib]]
+name = "HalvingLinesStripEncoding"
+
+[[lean_lib]]
+name = "HalvingLinesStripLegality"
+
+[[lean_lib]]
+name = "HalvingLinesStripModel"
+
+[[lean_lib]]
+name = "HalvingLinesStripPaths"
+
+[[lean_lib]]
+name = "HalvingLinesStripRotation"
+
+[[lean_lib]]
+name = "HalvingLinesStripSnapshots"
+
+[[lean_lib]]
+name = "HalvingLinesStripTotal"
+
+[[lean_lib]]
+name = "HalvingLinesStripTraceWord"
+
+[[lean_lib]]
+name = "HalvingLinesStripTransitions"
+
+[[lean_lib]]
+name = "HalvingLinesSweep"
+
+[[lean_lib]]
+name = "HalvingLinesThreeBlocks"
+
+[[lean_lib]]
+name = "HalvingLinesThreeExtremes"
+
+[[lean_lib]]
+name = "HalvingLinesTripleDeletion"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

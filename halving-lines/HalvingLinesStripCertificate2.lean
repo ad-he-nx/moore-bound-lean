@@ -1,0 +1,226 @@
+module
+
+public import HalvingLinesStripCheck2Part0
+public import HalvingLinesStripCheck2Part1
+public import HalvingLinesStripCheck2Part2
+public import HalvingLinesStripCheck2Part3
+public import HalvingLinesStripCheck2Part4
+public import HalvingLinesStripCheck2Part5
+public import HalvingLinesStripCheck2Part6
+public import HalvingLinesStripCheck2Part7
+public import HalvingLinesStripCheck2Part8
+public import HalvingLinesStripCheck2Part9
+public import HalvingLinesStripCheck2Part10
+public import HalvingLinesStripCheck2Part11
+public import HalvingLinesStripCheck2Part12
+public import HalvingLinesStripCheck2Part13
+public import HalvingLinesStripCheck2Part14
+public import HalvingLinesStripCheck2Part15
+public import HalvingLinesStripCheck2Part16
+public import HalvingLinesStripCheck2Part17
+public import HalvingLinesStripCheck2Part18
+public import HalvingLinesStripCheck2Part19
+public import HalvingLinesStripCheck2Part20
+public import HalvingLinesStripCheck2Part21
+public import HalvingLinesStripCheck2Part22
+
+@[expose] public section
+
+
+namespace HalvingLines
+set_option maxRecDepth 5000
+set_option maxHeartbeats 0
+
+theorem stripCertificate2_checked : stripCertificateCheck30 2 stripCertificate2 = true := by
+  apply strip_certificate_chunks_cover30 2 stripCertificate2 182 (by decide +kernel)
+  intro b
+  fin_cases b
+  · exact stripCertificate2_chunk0
+  · exact stripCertificate2_chunk1
+  · exact stripCertificate2_chunk2
+  · exact stripCertificate2_chunk3
+  · exact stripCertificate2_chunk4
+  · exact stripCertificate2_chunk5
+  · exact stripCertificate2_chunk6
+  · exact stripCertificate2_chunk7
+  · exact stripCertificate2_chunk8
+  · exact stripCertificate2_chunk9
+  · exact stripCertificate2_chunk10
+  · exact stripCertificate2_chunk11
+  · exact stripCertificate2_chunk12
+  · exact stripCertificate2_chunk13
+  · exact stripCertificate2_chunk14
+  · exact stripCertificate2_chunk15
+  · exact stripCertificate2_chunk16
+  · exact stripCertificate2_chunk17
+  · exact stripCertificate2_chunk18
+  · exact stripCertificate2_chunk19
+  · exact stripCertificate2_chunk20
+  · exact stripCertificate2_chunk21
+  · exact stripCertificate2_chunk22
+  · exact stripCertificate2_chunk23
+  · exact stripCertificate2_chunk24
+  · exact stripCertificate2_chunk25
+  · exact stripCertificate2_chunk26
+  · exact stripCertificate2_chunk27
+  · exact stripCertificate2_chunk28
+  · exact stripCertificate2_chunk29
+  · exact stripCertificate2_chunk30
+  · exact stripCertificate2_chunk31
+  · exact stripCertificate2_chunk32
+  · exact stripCertificate2_chunk33
+  · exact stripCertificate2_chunk34
+  · exact stripCertificate2_chunk35
+  · exact stripCertificate2_chunk36
+  · exact stripCertificate2_chunk37
+  · exact stripCertificate2_chunk38
+  · exact stripCertificate2_chunk39
+  · exact stripCertificate2_chunk40
+  · exact stripCertificate2_chunk41
+  · exact stripCertificate2_chunk42
+  · exact stripCertificate2_chunk43
+  · exact stripCertificate2_chunk44
+  · exact stripCertificate2_chunk45
+  · exact stripCertificate2_chunk46
+  · exact stripCertificate2_chunk47
+  · exact stripCertificate2_chunk48
+  · exact stripCertificate2_chunk49
+  · exact stripCertificate2_chunk50
+  · exact stripCertificate2_chunk51
+  · exact stripCertificate2_chunk52
+  · exact stripCertificate2_chunk53
+  · exact stripCertificate2_chunk54
+  · exact stripCertificate2_chunk55
+  · exact stripCertificate2_chunk56
+  · exact stripCertificate2_chunk57
+  · exact stripCertificate2_chunk58
+  · exact stripCertificate2_chunk59
+  · exact stripCertificate2_chunk60
+  · exact stripCertificate2_chunk61
+  · exact stripCertificate2_chunk62
+  · exact stripCertificate2_chunk63
+  · exact stripCertificate2_chunk64
+  · exact stripCertificate2_chunk65
+  · exact stripCertificate2_chunk66
+  · exact stripCertificate2_chunk67
+  · exact stripCertificate2_chunk68
+  · exact stripCertificate2_chunk69
+  · exact stripCertificate2_chunk70
+  · exact stripCertificate2_chunk71
+  · exact stripCertificate2_chunk72
+  · exact stripCertificate2_chunk73
+  · exact stripCertificate2_chunk74
+  · exact stripCertificate2_chunk75
+  · exact stripCertificate2_chunk76
+  · exact stripCertificate2_chunk77
+  · exact stripCertificate2_chunk78
+  · exact stripCertificate2_chunk79
+  · exact stripCertificate2_chunk80
+  · exact stripCertificate2_chunk81
+  · exact stripCertificate2_chunk82
+  · exact stripCertificate2_chunk83
+  · exact stripCertificate2_chunk84
+  · exact stripCertificate2_chunk85
+  · exact stripCertificate2_chunk86
+  · exact stripCertificate2_chunk87
+  · exact stripCertificate2_chunk88
+  · exact stripCertificate2_chunk89
+  · exact stripCertificate2_chunk90
+  · exact stripCertificate2_chunk91
+  · exact stripCertificate2_chunk92
+  · exact stripCertificate2_chunk93
+  · exact stripCertificate2_chunk94
+  · exact stripCertificate2_chunk95
+  · exact stripCertificate2_chunk96
+  · exact stripCertificate2_chunk97
+  · exact stripCertificate2_chunk98
+  · exact stripCertificate2_chunk99
+  · exact stripCertificate2_chunk100
+  · exact stripCertificate2_chunk101
+  · exact stripCertificate2_chunk102
+  · exact stripCertificate2_chunk103
+  · exact stripCertificate2_chunk104
+  · exact stripCertificate2_chunk105
+  · exact stripCertificate2_chunk106
+  · exact stripCertificate2_chunk107
+  · exact stripCertificate2_chunk108
+  · exact stripCertificate2_chunk109
+  · exact stripCertificate2_chunk110
+  · exact stripCertificate2_chunk111
+  · exact stripCertificate2_chunk112
+  · exact stripCertificate2_chunk113
+  · exact stripCertificate2_chunk114
+  · exact stripCertificate2_chunk115
+  · exact stripCertificate2_chunk116
+  · exact stripCertificate2_chunk117
+  · exact stripCertificate2_chunk118
+  · exact stripCertificate2_chunk119
+  · exact stripCertificate2_chunk120
+  · exact stripCertificate2_chunk121
+  · exact stripCertificate2_chunk122
+  · exact stripCertificate2_chunk123
+  · exact stripCertificate2_chunk124
+  · exact stripCertificate2_chunk125
+  · exact stripCertificate2_chunk126
+  · exact stripCertificate2_chunk127
+  · exact stripCertificate2_chunk128
+  · exact stripCertificate2_chunk129
+  · exact stripCertificate2_chunk130
+  · exact stripCertificate2_chunk131
+  · exact stripCertificate2_chunk132
+  · exact stripCertificate2_chunk133
+  · exact stripCertificate2_chunk134
+  · exact stripCertificate2_chunk135
+  · exact stripCertificate2_chunk136
+  · exact stripCertificate2_chunk137
+  · exact stripCertificate2_chunk138
+  · exact stripCertificate2_chunk139
+  · exact stripCertificate2_chunk140
+  · exact stripCertificate2_chunk141
+  · exact stripCertificate2_chunk142
+  · exact stripCertificate2_chunk143
+  · exact stripCertificate2_chunk144
+  · exact stripCertificate2_chunk145
+  · exact stripCertificate2_chunk146
+  · exact stripCertificate2_chunk147
+  · exact stripCertificate2_chunk148
+  · exact stripCertificate2_chunk149
+  · exact stripCertificate2_chunk150
+  · exact stripCertificate2_chunk151
+  · exact stripCertificate2_chunk152
+  · exact stripCertificate2_chunk153
+  · exact stripCertificate2_chunk154
+  · exact stripCertificate2_chunk155
+  · exact stripCertificate2_chunk156
+  · exact stripCertificate2_chunk157
+  · exact stripCertificate2_chunk158
+  · exact stripCertificate2_chunk159
+  · exact stripCertificate2_chunk160
+  · exact stripCertificate2_chunk161
+  · exact stripCertificate2_chunk162
+  · exact stripCertificate2_chunk163
+  · exact stripCertificate2_chunk164
+  · exact stripCertificate2_chunk165
+  · exact stripCertificate2_chunk166
+  · exact stripCertificate2_chunk167
+  · exact stripCertificate2_chunk168
+  · exact stripCertificate2_chunk169
+  · exact stripCertificate2_chunk170
+  · exact stripCertificate2_chunk171
+  · exact stripCertificate2_chunk172
+  · exact stripCertificate2_chunk173
+  · exact stripCertificate2_chunk174
+  · exact stripCertificate2_chunk175
+  · exact stripCertificate2_chunk176
+  · exact stripCertificate2_chunk177
+  · exact stripCertificate2_chunk178
+  · exact stripCertificate2_chunk179
+  · exact stripCertificate2_chunk180
+  · exact stripCertificate2_chunk181
+
+theorem strip_case_2_reward_le7 (start reward : ℕ)
+    (path : StripPath30 2 start 382719540939 reward) : reward ≤ 7 := by
+  exact strip_certificate_bounds_path30 2 stripCertificate2 stripCertificate2_checked
+    ⟨18838, by decide +kernel⟩ 382719540939 (by decide +kernel) start reward path
+
+end HalvingLines

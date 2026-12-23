@@ -1,0 +1,168 @@
+version: v0.4
+project:
+  name: A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers
+  description: >-
+    For 30 points in the plane in general position, the minimum rectilinear crossing
+    count is 9,726. Every configuration attaining this minimum has exactly 69 halving
+    lines. A second configuration with integer coordinates has 70 halving lines. Consequently
+    no set of 30 points simultaneously minimizes crossings and maximizes halving lines.
+    The maximum number of halving lines lies between 70 and 72.
+  authors:
+    - Adam Henriksson
+  responsible_maintainers:
+    - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+    - math.CO
+    - cs.CG
+  msc2020:
+    - 52C10
+    - 05C10
+sources:
+  - title: A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing
+      Minimizers
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24151619
+    location: https://zenodo.org/records/24151619
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Revised preprint, 12 November 2026. The source archive is halving_lines_lean_v2.zip.
+  - title: A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing
+      Minimizers
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24097715
+    location: https://zenodo.org/records/24097715
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: First preprint, 10 November 2026. The record is titled “hl v1”.
+  - title: New lower bounds for the number of (≤ k)-edges and the rectilinear crossing
+      number of Kₙ
+    authors:
+      - O. Aichholzer
+      - J. García
+      - D. Orden
+      - P. Ramos
+    id: doi:10.1007/s00454-007-1325-8
+    location: https://doi.org/10.1007/s00454-007-1325-8
+    type: paper
+    relationship: background
+    note: Section 4, the halving-line question.
+  - title: >-
+      Point sets that minimize (≤ k)-edges, 3-decomposable drawings, and the rectilinear
+      crossing number of K₃₀
+    authors:
+      - M. Cetina
+      - C. Hernández-Vélez
+      - J. Leaños
+      - C. Villalobos
+    id: doi:10.1016/j.disc.2011.03.030
+    location: https://doi.org/10.1016/j.disc.2011.03.030
+    type: paper
+    relationship: background
+    note: Discrete Math. 311 (2011), 1646–1657.
+related_formalizations:
+  - id: https://zenodo.org/records/24151619
+    relationship: adapts
+    note: >-
+      The source archive halving_lines_lean_v2.zip uses Lean 4.34.1. This development
+      uses Lean 4.35.0. The two coordinate tables, four strip certificates and their
+      kernel checks are included. The proof modules expose the definitions needed by
+      the sweep and rank arguments.
+status:
+  scope: >-
+    Theorem 1, the global crossing lower bound, the bounds on the maximum halving count
+    and both coordinate tables in Appendix A. The exact maximum halving count remains
+    undetermined.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6.1 Sol
+        - GPT-6 Astra
+      framework: OpenAI
+      tool_setup: >-
+        AI assistance credited in the preprint. The archived Lean sources provide the
+        starting point for the proof library.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean and Mathlib port, standalone statements, comparison targets, local checks
+        and submission documentation.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Theorem 1, the global crossing lower bound, the bounds on the maximum halving count
+    and both coordinate tables in Appendix A. The exact maximum halving count remains
+    undetermined. The two coordinate tables, four strip certificates and their kernel
+    checks are included. The proof modules expose the definitions needed by the sweep
+    and rank arguments.
+review:
+  status: self-assessed
+  notes: >-
+    The standalone challenge compiles on Lean 4.35.0. The proof library and Solution
+    compile. The selected declarations depend only on propext, Classical.choice and
+    Quot.sound.
+alignment:
+  namespace: HalvingLines
+  statements:
+    - source: Theorem 1, incompatibility of the two extrema
+      lean: HalvingLines.no_simultaneous_optimizer30
+      module: Solution
+      status: proved
+    - source: Theorem 1, 69 halving lines for every minimizer
+      lean: HalvingLines.crossing_minimizer_halving_eq_69
+      module: Solution
+      status: proved
+    - source: Bounds of 70 and 72 on the maximum
+      lean: HalvingLines.halving_bounds30
+      module: Solution
+      status: proved
+    - source: Lower bound of 9,726 crossings
+      lean: HalvingLines.crossing_lower_bound_9726
+      module: Solution
+      status: proved
+    - source: Appendix A, P, general position
+      lean: HalvingLines.witnessP_generalPosition
+      module: Solution
+      status: proved
+    - source: Appendix A, P, crossing count
+      lean: HalvingLines.witnessP_crossingCount
+      module: Solution
+      status: proved
+    - source: Appendix A, P, halving count
+      lean: HalvingLines.witnessP_halvingCount
+      module: Solution
+      status: proved
+    - source: Appendix A, Q, general position
+      lean: HalvingLines.witnessQ_generalPosition
+      module: Solution
+      status: proved
+    - source: Appendix A, Q, crossing count
+      lean: HalvingLines.witnessQ_crossingCount
+      module: Solution
+      status: proved
+    - source: Appendix A, Q, halving count
+      lean: HalvingLines.witnessQ_halvingCount
+      module: Solution
+      status: proved

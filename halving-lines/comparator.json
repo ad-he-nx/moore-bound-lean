@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HalvingLines.no_simultaneous_optimizer30",
+    "HalvingLines.crossing_minimizer_halving_eq_69",
+    "HalvingLines.halving_bounds30",
+    "HalvingLines.crossing_lower_bound_9726",
+    "HalvingLines.witnessP_generalPosition",
+    "HalvingLines.witnessP_crossingCount",
+    "HalvingLines.witnessP_halvingCount",
+    "HalvingLines.witnessQ_generalPosition",
+    "HalvingLines.witnessQ_crossingCount",
+    "HalvingLines.witnessQ_halvingCount"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
