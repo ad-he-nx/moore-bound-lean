@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Pollock.PositiveDraft.Tiles.Checked.four",
+    "Pollock.PositiveDraft.Tiles.Checked.positive",
+    "Pollock.PositiveDraft.Tiles.Checked.nonnegative",
+    "Pollock.PositiveDraft.Tiles.Checked.classified",
+    "Pollock.PositiveDraft.exceptions_card"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

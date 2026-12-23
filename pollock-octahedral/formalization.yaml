@@ -1,0 +1,137 @@
+version: v0.4
+project:
+  name: A finite verification of Pollock’s conjecture on octahedral numbers
+  description: >-
+    Every integer from 0 through 93,209,219,297,258,917,314,350,907,124 is a sum of
+    seven octahedral numbers with zero allowed. Requiring all seven terms to be positive
+    leaves exactly 85 exceptions among the positive integers in this range, the largest
+    being 250. The proof extends a certified interval of sums of four positive terms
+    from 70,000,000 through 2,999,999,999.
+  authors:
+    - Adam Henriksson
+  responsible_maintainers:
+    - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11P05
+    - 11Y50
+sources:
+  - title: A finite verification of Pollock’s conjecture on octahedral numbers
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.25505898
+    location: https://zenodo.org/records/25505898
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Revised preprint, 21 December 2026. The source archive is Pollock.zip.
+  - title: A finite verification of Pollock’s conjecture on octahedral numbers
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.25296850
+    location: https://zenodo.org/records/25296850
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: First preprint, 16 December 2026. The record is titled “seven-octahedral-number”.
+  - title: A finite covering proof of Pollock’s octahedral number conjecture
+    authors:
+      - Chen Yanxi
+    location: https://github.com/yxchen-leo/pollock-octahedral-conjecture/tree/v1.1.0
+    type: paper
+    relationship: background
+    note: Version 1.1.0, preprint and Lean sources.
+related_formalizations:
+  - id: https://zenodo.org/records/25505898
+    relationship: adapts
+    note: >-
+      The source archive Pollock.zip uses Lean 4.36.0. This development uses Lean 4.35.0.
+      The original PollockPositive.lean is split into PollockTiles, PollockFirst and
+      PollockPositive. These retain the tiles and all 498 blocks for the finite theorem.
+      Later conditional arguments are available in the linked archive. The bitset elaborator
+      proposes a balanced expression of shifts and bitwise ORs on bounded numerals.
+      This bounds the decimal literal size on export. Lean checks the defining equalities
+      of every tile.
+  - id: https://github.com/yxchen-leo/pollock-octahedral-conjecture/tree/v1.1.0/lean
+    relationship: adapts
+    note: >-
+      Chen Yanxi, Pollock octahedral conjecture, Lean v1.1.0. The six files under PreprintProofs/Chen
+      adapt the Apache-2.0 sources. They retain the finite lemmas and use qualified
+      imports. The calculation uses the bitset method and the interval extension lemma.
+      Module headers and visibility have been updated.
+status:
+  scope: >-
+    Theorem 1 only. Theorem 2 gives a conditional extension for larger integers. Its
+    extra hypotheses and conclusion are outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6.3 Astra
+      framework: OpenAI
+      tool_setup: >-
+        AI assistance credited in the preprint. The archived Lean sources provide the
+        starting point for the proof library.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean and Mathlib port, standalone statements, comparison targets, local checks
+        and submission documentation.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Theorem 1 only. Theorem 2 gives a conditional extension for larger integers. Its
+    extra hypotheses and conclusion are outside this comparison. The original PollockPositive.lean
+    is split into PollockTiles, PollockFirst and PollockPositive. These retain the tiles
+    and all 498 blocks for the finite theorem. Later conditional arguments are available
+    in the linked archive. The bitset elaborator proposes a balanced expression of shifts
+    and bitwise ORs on bounded numerals. This bounds the decimal literal size on export.
+    Lean checks the defining equalities of every tile.
+review:
+  status: self-assessed
+  notes: >-
+    The standalone challenge compiles on Lean 4.35.0. The proof library and Solution
+    compile. The selected declarations depend only on propext, Classical.choice and
+    Quot.sound.
+alignment:
+  namespace: Pollock
+  statements:
+    - source: Theorem 1, four positive terms from 70,000,000 to 2,999,999,999
+      lean: Pollock.PositiveDraft.Tiles.Checked.four
+      module: Solution
+      status: proved
+    - source: Theorem 1, seven positive terms from 251 to the upper endpoint
+      lean: Pollock.PositiveDraft.Tiles.Checked.positive
+      module: Solution
+      status: proved
+    - source: Theorem 1, seven nonnegative terms including zero
+      lean: Pollock.PositiveDraft.Tiles.Checked.nonnegative
+      module: Solution
+      status: proved
+    - source: Theorem 1, exact positive exceptions through the upper endpoint
+      lean: Pollock.PositiveDraft.Tiles.Checked.classified
+      module: Solution
+      status: proved
+    - source: Theorem 1, cardinality of the exception set
+      lean: Pollock.PositiveDraft.exceptions_card
+      module: Solution
+      status: proved
