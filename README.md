@@ -2,7 +2,7 @@
 
 Adam Henriksson
 
-[Preprint](paper.pdf) · [Statements](Challenge.lean) · [Proofs](Solution.lean) · [Formalization metadata](formalization.yaml)
+[Preprint](paper.pdf) · [Statements](word-representable-near-triangulations/Challenge.lean) · [Proofs](word-representable-near-triangulations/Solution.lean) · [Formalization metadata](word-representable-near-triangulations/formalization.yaml)
 
 A finite near-triangulation is word-representable exactly when it has no induced odd wheel with rim length at least five and admits a diagonal system. Such a system chooses a perfect matching in each four-clique. If a vertex outside the clique is adjacent to both ends of a chosen edge, it must also be adjacent to at least one of the other two vertices. The matchings of two four-cliques sharing a triangle must share an edge.
 
@@ -16,30 +16,31 @@ The declarations are in the namespace `NearTriangulations`.
 
 | Declaration | Statement |
 | --- | --- |
-| [`theorem1_5`](NearTriangulations.lean) | Theorem 1.5, diagonal-system characterization |
-| [`wordRepresentable_necessity_of_nearTriangulation`](NearTriangulations.lean) | Theorem 1.5, necessity without an explicit finiteness hypothesis |
-| [`wordRepresentable_iff_hasSemiTransitiveOrientation`](NearTriangulations/WordOrientation.lean) | Theorem 1.1, the semi-transitive orientation criterion |
+| [`theorem1_5`](word-representable-near-triangulations/NearTriangulations.lean) | Theorem 1.5, diagonal-system characterization |
+| [`wordRepresentable_necessity_of_nearTriangulation`](word-representable-near-triangulations/NearTriangulations.lean) | Theorem 1.5, necessity without an explicit finiteness hypothesis |
+| [`wordRepresentable_iff_hasSemiTransitiveOrientation`](word-representable-near-triangulations/NearTriangulations/WordOrientation.lean) | Theorem 1.1, the semi-transitive orientation criterion |
 
 The recognition time bound and the separate enumeration of small drawings are outside this comparison.
 
 ## Reading the proof
 
-The [diagonal system](NearTriangulations/DiagonalSystem.lean) records the local matching choices. The two directions are proved in [Necessity](NearTriangulations/Necessity.lean) and [Sufficiency](NearTriangulations/Sufficiency.lean). The [plane drawing definitions](NearTriangulations/Plane.lean) specify the topological hypotheses.
+The [diagonal system](word-representable-near-triangulations/NearTriangulations/DiagonalSystem.lean) records the local matching choices. The two directions are proved in [Necessity](word-representable-near-triangulations/NearTriangulations/Necessity.lean) and [Sufficiency](word-representable-near-triangulations/NearTriangulations/Sufficiency.lean). The [plane drawing definitions](word-representable-near-triangulations/NearTriangulations/Plane.lean) specify the topological hypotheses.
 
 ## Verification
 
 The development uses Lean 4.35.0 and [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). With Elan, Git and Python 3.11 or later installed, run the following commands from the repository root.
 
 ```sh
+cd word-representable-near-triangulations
 python3 scripts/check.py
 lake exe cache get
 lake build Challenge Solution
 python3 scripts/audit.py
 ```
 
-[Challenge.lean](Challenge.lean) imports only Mathlib. Each `sorry` marks a statement for Comparator. [Solution.lean](Solution.lean) imports the proofs independently. The [axiom audit](scripts/audit.py) checks every selected declaration against `propext`, `Classical.choice` and `Quot.sound`.
+[Challenge.lean](word-representable-near-triangulations/Challenge.lean) imports only Mathlib. Each `sorry` marks a statement for Comparator. [Solution.lean](word-representable-near-triangulations/Solution.lean) imports the proofs independently. The [axiom audit](word-representable-near-triangulations/scripts/audit.py) checks every selected declaration against `propext`, `Classical.choice` and `Quot.sound`.
 
-On Linux with Bubblewrap available, run `bash scripts/verify-comparator.sh` for a local comparison. The [GitHub workflow](.github/workflows/preflight.yml) calls Palomar’s full preflight for the selected commit. [Comparator configuration](comparator.json) · [Sources and attribution](NOTICE.md)
+From the same directory on Linux with Bubblewrap available, run `bash scripts/verify-comparator.sh` for a local comparison. The [GitHub workflow](.github/workflows/preflight.yml) calls Palomar’s full preflight for the selected commit. [Comparator configuration](word-representable-near-triangulations/comparator.json) · [Sources and attribution](NOTICE.md)
 
 #### Preprint versions
 

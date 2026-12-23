@@ -2,7 +2,7 @@
 
 Adam Henriksson, [A characterisation of word-representable near-triangulations containing K₄](https://zenodo.org/records/24174808), 12 November 2026. [DOI 10.5281/zenodo.24174808](https://doi.org/10.5281/zenodo.24174808). The paper and the original contributions are available under [CC BY 4.0](LICENSE).
 
-The [preprint](paper.pdf) is a byte-for-byte copy of the deposited PDF. The proof sources are adapted from [near-triangulations-lean_v2.zip](https://zenodo.org/records/24174808/files/near-triangulations-lean_v2.zip?download=1). The [inventory](provenance/sources.tsv) records the source path and SHA-256 digest before and after the port. Paths in the archive are relative to its Lean project root.
+The [preprint](paper.pdf) is a byte-for-byte copy of the deposited PDF. The proof sources are adapted from [near-triangulations-lean_v2.zip](https://zenodo.org/records/24174808/files/near-triangulations-lean_v2.zip?download=1). The [inventory](word-representable-near-triangulations/provenance/sources.tsv) records the source path and SHA-256 digest before and after the port. Paths in the archive are relative to its Lean project root.
 
 | Deposit | SHA-256 |
 | --- | --- |
@@ -13,7 +13,7 @@ The [preprint](paper.pdf) is a byte-for-byte copy of the deposited PDF. The proo
 
 The original toolchain was Lean 4.32.2. The port uses Lean 4.35.0 with explicit module headers and public imports. The dependency on the Jordan–Schönflies development is supplied as local sources so that the topology arguments and the graph modules can use the same toolchain.
 
-The comparison files, metadata, source inventory and checks accompany this edition. The acknowledgements in the preprint describe the original use of AI. The [automation record](formalization.yaml) distinguishes that work from the preparation of this repository.
+The comparison files, metadata, source inventory and checks accompany this edition. The acknowledgements in the preprint describe the original use of AI. The [automation record](word-representable-near-triangulations/formalization.yaml) distinguishes that work from the preparation of this repository.
 
 ## Third-party sources
 
