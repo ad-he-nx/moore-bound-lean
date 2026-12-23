@@ -1,5 +1,5 @@
-/.lake/
-/.env
+.lake/
+.env
 *.olean
 *.ilean
 *.olean.*
