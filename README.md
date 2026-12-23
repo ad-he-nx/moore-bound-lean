@@ -1,30 +1,54 @@
-# Lean formalizations
+# Lowering the Moore bound for diameter three by order √d
 
 Adam Henriksson
 
-Each project has its own branch, with a preprint, the Lean statements and proofs, and the formalization metadata. The links below point to fixed revisions.
+[Preprint](paper.pdf) · [Statements](moore-bound/Challenge.lean) · [Proofs](moore-bound/Solution.lean) · [Formalization metadata](moore-bound/formalization.yaml)
 
-| Project | Statements | Proofs | Comparator |
-| --- | --- | --- | --- |
-| [Lowering the Moore bound for diameter three by order √d](https://github.com/ad-he-nx/palomar/blob/fa07334822696282285f016b03ac063c1478fd45/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/fa07334822696282285f016b03ac063c1478fd45/moore-bound/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/fa07334822696282285f016b03ac063c1478fd45/moore-bound/Solution.lean) | [`moore-bound/comparator.json`](https://github.com/ad-he-nx/palomar/blob/fa07334822696282285f016b03ac063c1478fd45/moore-bound/comparator.json) |
-| [A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers](https://github.com/ad-he-nx/palomar/blob/5f41c673f957f6a5cc26934d547d88d0e56e5ab1/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/5f41c673f957f6a5cc26934d547d88d0e56e5ab1/halving-lines/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/5f41c673f957f6a5cc26934d547d88d0e56e5ab1/halving-lines/Solution.lean) | [`halving-lines/comparator.json`](https://github.com/ad-he-nx/palomar/blob/5f41c673f957f6a5cc26934d547d88d0e56e5ab1/halving-lines/comparator.json) |
-| [An Explicit Improvement on the Graybill–Deal Estimator for All Sample Sizes](https://github.com/ad-he-nx/palomar/blob/7ee0c959ec2061b345df83ce0b993673899a7de1/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/7ee0c959ec2061b345df83ce0b993673899a7de1/graybill-deal/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/7ee0c959ec2061b345df83ce0b993673899a7de1/graybill-deal/Solution.lean) | [`graybill-deal/comparator.json`](https://github.com/ad-he-nx/palomar/blob/7ee0c959ec2061b345df83ce0b993673899a7de1/graybill-deal/comparator.json) |
-| [A counterexample to Cook’s conjecture under rigid motions](https://github.com/ad-he-nx/palomar/blob/3016285bec706f2ebd752f96700874121569d0d3/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/3016285bec706f2ebd752f96700874121569d0d3/cook-borromean/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/3016285bec706f2ebd752f96700874121569d0d3/cook-borromean/Solution.lean) | [`cook-borromean/comparator.json`](https://github.com/ad-he-nx/palomar/blob/3016285bec706f2ebd752f96700874121569d0d3/cook-borromean/comparator.json) |
-| [On the Existence of Countable Universal Graphs](https://github.com/ad-he-nx/palomar/blob/289dc7952a75f53c737ddfd10d36897a5a4e36ee/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/289dc7952a75f53c737ddfd10d36897a5a4e36ee/countable-universal-graphs/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/289dc7952a75f53c737ddfd10d36897a5a4e36ee/countable-universal-graphs/Solution.lean) | [`countable-universal-graphs/comparator.json`](https://github.com/ad-he-nx/palomar/blob/289dc7952a75f53c737ddfd10d36897a5a4e36ee/countable-universal-graphs/comparator.json) |
-| [A characterisation of word-representable near-triangulations containing K₄](https://github.com/ad-he-nx/palomar/blob/7669e83175e59ea2393383beddf8b1d879bd43f7/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/7669e83175e59ea2393383beddf8b1d879bd43f7/word-representable-near-triangulations/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/7669e83175e59ea2393383beddf8b1d879bd43f7/word-representable-near-triangulations/Solution.lean) | [`word-representable-near-triangulations/comparator.json`](https://github.com/ad-he-nx/palomar/blob/7669e83175e59ea2393383beddf8b1d879bd43f7/word-representable-near-triangulations/comparator.json) |
-| [Enumeration of nilpotent loops of order 24](https://github.com/ad-he-nx/palomar/blob/01270bceb591a6cdae122fa7ea40c417703eb98b/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/01270bceb591a6cdae122fa7ea40c417703eb98b/nilpotent-loops/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/01270bceb591a6cdae122fa7ea40c417703eb98b/nilpotent-loops/Solution.lean) | [`nilpotent-loops/comparator.json`](https://github.com/ad-he-nx/palomar/blob/01270bceb591a6cdae122fa7ea40c417703eb98b/nilpotent-loops/comparator.json) |
-| [Feedback Increases the Capacity of a FIFO Queue Unless Service Is Memoryless up to a Shift](https://github.com/ad-he-nx/palomar/blob/07f4d11de41898fb409bb7d8aa33d1ebb3396d9d/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/07f4d11de41898fb409bb7d8aa33d1ebb3396d9d/fifo-feedback/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/07f4d11de41898fb409bb7d8aa33d1ebb3396d9d/fifo-feedback/Solution.lean) | [`fifo-feedback/comparator.json`](https://github.com/ad-he-nx/palomar/blob/07f4d11de41898fb409bb7d8aa33d1ebb3396d9d/fifo-feedback/comparator.json) |
-| [A finite verification of Pollock’s conjecture on octahedral numbers](https://github.com/ad-he-nx/palomar/blob/5f9d0263672327586160b6b7f81b206b103419fb/README.md) | [Challenge](https://github.com/ad-he-nx/palomar/blob/5f9d0263672327586160b6b7f81b206b103419fb/pollock-octahedral/Challenge.lean) | [Solution](https://github.com/ad-he-nx/palomar/blob/5f9d0263672327586160b6b7f81b206b103419fb/pollock-octahedral/Solution.lean) | [`pollock-octahedral/comparator.json`](https://github.com/ad-he-nx/palomar/blob/5f9d0263672327586160b6b7f81b206b103419fb/pollock-octahedral/comparator.json) |
+Let $n(d,3)$ be the largest order of a finite simple graph of maximum degree at most $d$ and diameter at most three. The additive deficit in the Moore bound is unbounded even at this fixed diameter.
+
+Write $M(d,3)=1+d(1+(d-1)+(d-1)^2)$. Theorem 1 gives
+
+$$
+\liminf_{d\to\infty}\frac{M(d,3)-n(d,3)}{\sqrt{d-1}}\geq\frac{1}{2\sqrt{2}}.
+$$
+
+For every $d \ge 1025$, the deficit $M(d,3)-n(d,3)$ is strictly greater than $\sqrt{d-1}/8$.
+
+The proof counts nonbacktracking walks of length at most three. When the deficit is small, regularity forces the nontrivial adjacency eigenvalues into narrow intervals. The integer $\det(I+2A)$ is odd, so its absolute value is at least one. Bounding the same determinant from above through those eigenvalues gives the lower bound on the deficit.
+
+## Formal results
+
+The declarations are in the namespace `Moore`.
+
+| Declaration | Statement |
+| --- | --- |
+| [`theorem_one`](moore-bound/Moore/Theorem.lean) | Theorem 1, normalized lower bound and unbounded deficit |
+| [`extremal_cutoff_bound`](moore-bound/Moore/Cutoff.lean) | Section 3, explicit bound for the extremal order |
+| [`cutoff_bound`](moore-bound/Moore/Cutoff.lean) | Section 3, graph-by-graph cutoff |
+| [`eventual_bound`](moore-bound/Moore/Asymptotic.lean) | Section 2, eventual bound for every smaller positive coefficient |
+
+The explicit cutoff holds for each graph of maximum degree at most $d$. The unboundedness statement also takes a supremum over degree and diameter caps.
+
+## Reading the proof
+
+The [walk count](moore-bound/Moore/Counting.lean) and [spectral estimates](moore-bound/Moore/Spectrum.lean) control the nontrivial eigenvalues. The [determinant bound](moore-bound/Moore/DeterminantBound.lean) gives the arithmetic obstruction. The [extremal argument](moore-bound/Moore/Extremal.lean) passes from individual graphs to the maximum feasible order.
 
 ## Verification
 
-The projects use Lean 4.35.0. In a checkout of the chosen revision, run the following commands in the directory containing `comparator.json`.
+The development uses Lean 4.35.0 and [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). With Elan, Git and Python 3.11 or later installed, run the following commands from the repository root.
 
 ```sh
+cd moore-bound
 python3 scripts/check.py
 lake exe cache get
 lake build Challenge Solution
 python3 scripts/audit.py
 ```
 
-The README for each project gives the precise scope of the comparison, references and links to the preprint versions.
+[Challenge.lean](moore-bound/Challenge.lean) imports only Mathlib. Each `sorry` marks a statement for Comparator. [Solution.lean](moore-bound/Solution.lean) imports the proofs independently. The [axiom audit](moore-bound/scripts/audit.py) checks every selected declaration against `propext`, `Classical.choice` and `Quot.sound`.
+
+From the same directory on Linux with Bubblewrap available, run `bash scripts/verify-comparator.sh` for a local comparison. The [GitHub workflow](.github/workflows/preflight.yml) calls Palomar’s full preflight for the selected commit. [Comparator configuration](moore-bound/comparator.json) · [Sources and attribution](NOTICE.md)
+
+#### Preprint versions
+
+[First preprint · 13 November 2026](https://zenodo.org/records/24190386) · [Revised preprint · 15 November 2026](https://zenodo.org/records/24235473)

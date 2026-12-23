@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: Lowering the Moore bound for diameter three by order √d
+  description: >-
+    Let n(d,3) be the largest order of a finite simple graph of maximum degree at most
+    d and diameter at most three. The difference between the Moore bound and n(d,3),
+    divided by √(d−1), has limit inferior at least 1/(2√2). For every d ≥ 1025 the difference
+    is strictly greater than √(d−1)/8. In particular, the additive Moore deficit is
+    unbounded even at fixed diameter three.
+  authors:
+    - Adam Henriksson
+  responsible_maintainers:
+    - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C12
+    - 05C35
+    - 05C50
+sources:
+  - title: Lowering the Moore bound for diameter three by order √d
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24235473
+    location: https://zenodo.org/records/24235473
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Revised preprint, 15 November 2026. The source archive is moore-lean-complete.zip.
+  - title: An unbounded Moore deficit at diameter three
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24190386
+    location: https://zenodo.org/records/24190386
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: First preprint, 13 November 2026.
+  - title: 'The diameter of graphs: a survey'
+    authors:
+      - J.-C. Bermond
+      - B. Bollobás
+    type: paper
+    relationship: background
+    note: Congr. Numer. 32 (1981), 3–27, Section 1.
+related_formalizations:
+  - id: https://zenodo.org/records/24235473
+    relationship: adapts
+    note: >-
+      The source archive moore-lean-complete.zip uses Lean 4.19.0. This development
+      uses Lean 4.35.0. The port updates graph walks, matrix spectrum imports, the lattice
+      on natural numbers, and real logarithm and order lemmas.
+status:
+  scope: >-
+    Theorem 1 and the explicit cutoff in Section 3. The supremum ranges over degree
+    caps at least three and diameter caps at least two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6.1 Sol
+      framework: OpenAI
+      tool_setup: >-
+        AI assistance credited in the preprint. The archived Lean sources provide the
+        starting point for the proof library.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean and Mathlib port, standalone statements, comparison targets, local checks
+        and submission documentation.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Theorem 1 and the explicit cutoff in Section 3. The supremum ranges over degree
+    caps at least three and diameter caps at least two. The port updates graph walks,
+    matrix spectrum imports, the lattice on natural numbers, and real logarithm and
+    order lemmas.
+review:
+  status: self-assessed
+  notes: >-
+    The standalone challenge compiles on Lean 4.35.0. The proof library and Solution
+    compile. The selected declarations depend only on propext, Classical.choice and
+    Quot.sound.
+alignment:
+  namespace: Moore
+  statements:
+    - source: Theorem 1, normalized lower bound and unbounded deficit
+      lean: Moore.theorem_one
+      module: Solution
+      status: proved
+    - source: Section 3, explicit bound for the extremal order
+      lean: Moore.extremal_cutoff_bound
+      module: Solution
+      status: proved
+    - source: Section 3, graph-by-graph cutoff
+      lean: Moore.cutoff_bound
+      module: Solution
+      status: proved
+    - source: Section 2, eventual bound for every smaller positive coefficient
+      lean: Moore.eventual_bound
+      module: Solution
+      status: proved
