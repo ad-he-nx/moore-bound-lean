@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: Enumeration of nilpotent loops of order 24
+  description: >-
+    There are exactly 3,403,607,706,035,071,755,872,769,704,415,660,764,414 isomorphism
+    classes of centrally nilpotent loops of order 24, including groups. The proof counts
+    loops with a specified central involution and removes the mark by an alternating
+    count of flags of central subgroups. The formal count is the cardinality of a quotient
+    of identity-normalized loop laws by isomorphism.
+  authors:
+    - Adam Henriksson
+  responsible_maintainers:
+    - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+    - math.GR
+  msc2020:
+    - 20N05
+sources:
+  - title: Enumeration of nilpotent loops of order 24
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24269404
+    location: https://zenodo.org/records/24269404
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Revised preprint, 16 November 2026. The source archive is nilpotent-loops-order-24-lean.zip.
+  - title: Enumeration of nilpotent loops of order 24
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.23933677
+    location: https://zenodo.org/records/23933677
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: First preprint, 4 November 2026. The record is titled “nilpotent loops order
+      24 v1”.
+  - title: Enumeration of nilpotent loops via cohomology
+    authors:
+      - D. Daly
+      - P. Vojtěchovský
+    id: doi:10.1016/j.jalgebra.2009.03.042
+    location: https://doi.org/10.1016/j.jalgebra.2009.03.042
+    type: paper
+    relationship: background
+    note: Central extensions and cocycles.
+  - title: Enumeration of Nilpotent Loops by Orbit Counting
+    authors:
+      - F. Iftikhar
+      - G. P. Nagy
+    location: https://arxiv.org/abs/2602.17788v1
+    type: paper
+    relationship: background
+    note: Affine orbit count, Theorem 4.8 and Section 5.
+related_formalizations:
+  - id: https://zenodo.org/records/24269404
+    relationship: adapts
+    note: >-
+      The source archive nilpotent-loops-order-24-lean.zip uses Lean 4.35.0. This development
+      uses Lean 4.35.0. The target imports RoundSix and its dependency closure. Auxiliary
+      native evaluations occur in the library. The selected proof uses separate kernel
+      certificates for the numerical steps. The audit checks the transitive dependencies
+      of order24.
+status:
+  scope: >-
+    Theorem 1.1, the unmarked isomorphism count including groups. Only the dependencies
+    of the final count enter the axiom audit.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6 Astra
+      framework: OpenAI
+      tool_setup: >-
+        AI assistance credited in the preprint. The archived Lean sources provide the
+        starting point for the proof library.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean and Mathlib port, standalone statements, comparison targets, local checks
+        and submission documentation.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Theorem 1.1, the unmarked isomorphism count including groups. Only the dependencies
+    of the final count enter the axiom audit. The target imports RoundSix and its dependency
+    closure. Auxiliary native evaluations occur in the library. The selected proof uses
+    separate kernel certificates for the numerical steps. The audit checks the transitive
+    dependencies of order24.
+review:
+  status: self-assessed
+  notes: >-
+    The standalone challenge compiles on Lean 4.35.0. The proof library and Solution
+    compile. The selected declarations depend only on propext, Classical.choice and
+    Quot.sound.
+alignment:
+  namespace: NilpotentLoops
+  statements:
+    - source: Theorem 1.1, number of isomorphism classes at order 24
+      lean: NilpotentLoops.order24
+      module: Solution
+      status: proved
